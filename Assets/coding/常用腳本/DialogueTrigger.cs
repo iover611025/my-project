@@ -19,6 +19,7 @@ namespace X
         public Vector2 targetPosition = new Vector2(0, -350);
 
         [Header("觸發設定")]
+        public bool triggerOnClick = true; // 勾選則在點擊物件時觸發
         public bool triggerOnEnable = false; // 勾選則在物件啟用時自動觸發
 
         private bool _hasTriggeredOnEnable = false;
@@ -43,7 +44,10 @@ namespace X
 
         public void OnPointerClick(PointerEventData eventData)
         {
-            TriggerDialogue();
+            if (triggerOnClick)
+            {
+                TriggerDialogue();
+            }
         }
 
         /// <summary>

@@ -47,12 +47,10 @@ namespace X
             if (heldItemImage != null)
             {
                 defaultHeldItemSprite = heldItemImage.sprite;
-                if (defaultHeldItemSprite == null)
-                {
-                    heldItemImage.enabled = false;
-                    var c = heldItemImage.color;
-                    heldItemImage.color = new Color(c.r, c.g, c.b, 0f);
-                }
+                heldItemImage.sprite = null;
+                heldItemImage.enabled = false;
+                var c = heldItemImage.color;
+                heldItemImage.color = new Color(c.r, c.g, c.b, 0f);
             }
 
             if (slots == null || slots.Count == 0)
@@ -75,13 +73,29 @@ namespace X
             if (expandToggleUI != null) _toggleOriginalEuler = expandToggleUI.localEulerAngles;
         }
 
-        public bool IsHeldEmpty()
-        {
-            if (heldItemImage == null || !heldItemImage.enabled || _heldItemData == null || _heldItemData.id == 0) return true;
-            return false;
-        }
+        // 已取消握持區，保留相容介面供其他腳本呼叫
+        public bool IsHeldEmpty() => true;
 
-        public ItemData GetHeldItemData() => _heldItemData;
+        public ItemData GetHeldItemData() => null;
+
+        public InventorySlot GetDraggingSlot() => _dragSource;
+
+        public ItemData GetDraggingItemData() => (_dragSource != null && !_dragSource.IsEmpty) ? _dragSource.itemData : null;
+
+        public void ConsumeDraggingItem(int amount = 1)
+        {
+            if (_dragSource == null || _dragSource.IsEmpty || amount <= 0) return;
+
+            int remaining = _dragSource.quantity - amount;
+            if (remaining > 0)
+            {
+                _dragSource.UpdateSlot(_dragSource.itemData.icon, _dragSource.itemData, remaining);
+            }
+            else
+            {
+                _dragSource.UpdateSlot(null, null, 0);
+            }
+        }
 
         [ContextMenu("ClearAllSlots")]
         public void ClearAllSlots()
@@ -163,27 +177,24 @@ namespace X
 
         public void SetHeldItem(Sprite icon, ItemData data = null)
         {
+            _heldItemData = null;
             if (heldItemImage == null) return;
-            _heldItemData = data;
-            heldItemImage.sprite = icon;
-            heldItemImage.enabled = icon != null;
-            heldItemImage.color = new Color(1, 1, 1, icon != null ? 1 : 0);
+            heldItemImage.sprite = null;
+            heldItemImage.enabled = false;
+            heldItemImage.color = new Color(1, 1, 1, 0);
         }
 
         public void ClearHeldItem() => SetHeldItem(null, null);
 
         public void OnHeldAreaClick()
         {
-            if (IsHeldEmpty()) { ClearHeldItem(); return; }
-            if (_heldItemData != null && TryAddToFirstEmpty(_heldItemData)) ClearHeldItem();
+            ClearHeldItem();
         }
 
         public bool AddItemToSlot(ItemData itemData, int qty = 1)
         {
             if (itemData == null) return false;
-            if (TryAddToFirstEmpty(itemData, qty)) return true;
-            if (IsHeldEmpty()) { SetHeldItem(itemData.icon, itemData); return true; }
-            return false;
+            return TryAddToFirstEmpty(itemData, qty);
         }
 
         private bool TryAddToFirstEmpty(ItemData itemData, int qty = 1)
@@ -214,7 +225,6 @@ namespace X
                 foreach (var s in slots)
                     if (s != null && s.IsEmpty) emptyCount++;
             }
-            if (IsHeldEmpty()) emptyCount++; // 握持區也算一個空位
             return emptyCount >= slotCount;
         }
 
@@ -236,21 +246,7 @@ namespace X
 
         public void OnSlotClicked(InventorySlot slot)
         {
-            if (slot == null) return;
-
-            if (!IsHeldEmpty())
-            {
-                ItemData temp = slot.itemData;
-                // 修正 3: 交換物品時補齊參數
-                slot.UpdateSlot(_heldItemData.icon, _heldItemData);
-                SetHeldItem(temp?.icon, temp);
-            }
-            else if (!slot.IsEmpty)
-            {
-                SetHeldItem(slot.itemData.icon, slot.itemData);
-                // 修正 4: 拿起物品後清空格子
-                slot.UpdateSlot(null, null);
-            }
+            // 已取消握持區，點擊格子不再將物品移至握持區
         }
 
         public void OnSlotBeginDrag(InventorySlot slot, PointerEventData eventData)
@@ -258,40 +254,23 @@ namespace X
             if (slot == null || slot.IsEmpty || canvas == null) return;
             _dragSource = slot;
             CreateDragIcon(slot.iconImage.sprite);
+            OnSlotDrag(slot, eventData);
         }
 
         public void OnSlotDrag(InventorySlot slot, PointerEventData eventData)
         {
             if (_dragIcon == null) return;
+            RectTransform canvasRect = canvas.transform as RectTransform;
             Vector2 pos;
-            RectTransformUtility.ScreenPointToLocalPointInRectangle(canvas.transform as RectTransform, eventData.position, canvas.worldCamera, out pos);
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, eventData.position, canvas.worldCamera, out pos);
 
-            // 限制拖動範圍在 dragBounds 內
-            if (dragBounds != null)
+            // 限制在 Canvas 範圍內（解除 dragBounds 限制，讓物品可拖出物品欄觸發外部 UI）
+            if (canvasRect != null)
             {
-                Vector3[] corners = new Vector3[4];
-                dragBounds.GetWorldCorners(corners);
-                // corners[0]=左下, corners[1]=左上, corners[2]=右上, corners[3]=右下
-
-                RectTransform canvasRect = canvas.transform as RectTransform;
-                Vector2 localBL, localTR;
-                RectTransformUtility.ScreenPointToLocalPointInRectangle(
-                    canvasRect,
-                    RectTransformUtility.WorldToScreenPoint(canvas.worldCamera, corners[0]),
-                    canvas.worldCamera, out localBL);
-                RectTransformUtility.ScreenPointToLocalPointInRectangle(
-                    canvasRect,
-                    RectTransformUtility.WorldToScreenPoint(canvas.worldCamera, corners[2]),
-                    canvas.worldCamera, out localTR);
-
-                // 確保 min < max（避免 Canvas 縮放造成反轉）
-                Vector2 boundsMin = new Vector2(Mathf.Min(localBL.x, localTR.x), Mathf.Min(localBL.y, localTR.y));
-                Vector2 boundsMax = new Vector2(Mathf.Max(localBL.x, localTR.x), Mathf.Max(localBL.y, localTR.y));
-
-                // 考慮拖動圖標的一半大小，讓圖標不超出邊界
                 Vector2 halfIcon = _dragIcon.rectTransform.sizeDelta * 0.5f;
-                pos.x = Mathf.Clamp(pos.x, boundsMin.x + halfIcon.x, boundsMax.x - halfIcon.x);
-                pos.y = Mathf.Clamp(pos.y, boundsMin.y + halfIcon.y, boundsMax.y - halfIcon.y);
+                Rect rect = canvasRect.rect;
+                pos.x = Mathf.Clamp(pos.x, rect.xMin + halfIcon.x, rect.xMax - halfIcon.x);
+                pos.y = Mathf.Clamp(pos.y, rect.yMin + halfIcon.y, rect.yMax - halfIcon.y);
             }
 
             _dragIcon.rectTransform.anchoredPosition = pos;
@@ -308,16 +287,11 @@ namespace X
             {
                 ItemData srcData = _dragSource.itemData;
                 ItemData tgtData = targetSlot.itemData;
+                int srcQty = _dragSource.quantity;
+                int tgtQty = targetSlot.quantity;
 
-                // 修正 5 & 6: 拖放交換
-                targetSlot.UpdateSlot(srcData?.icon, srcData);
-                _dragSource.UpdateSlot(tgtData?.icon, tgtData);
-            }
-            else if (heldItemImage != null && RectTransformUtility.RectangleContainsScreenPoint(heldItemImage.rectTransform, eventData.position, canvas.worldCamera))
-            {
-                SetHeldItem(_dragSource.itemData.icon, _dragSource.itemData);
-                // 修正 7: 放入握持區後清空原格子
-                _dragSource.UpdateSlot(null, null);
+                targetSlot.UpdateSlot(srcData?.icon, srcData, srcQty);
+                _dragSource.UpdateSlot(tgtData?.icon, tgtData, tgtQty);
             }
             CleanupDrag();
         }

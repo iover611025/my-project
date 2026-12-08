@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.UI;
 using TMPro;
 
@@ -39,6 +40,9 @@ namespace X
         [Header("傳送設定（選填：使用 DirectRoomTeleporter 做黑幕轉場）")]
         [Tooltip("若指定，傳送時會觸發黑幕過場；留空則直接切換")]
         public DirectRoomTeleporter teleporter;
+
+        [Tooltip("傳送觸發時執行的外部呼叫事件")]
+        public UnityEvent onTeleport;
 
         [Header("面板 UI（若已預先建好請拖入；留空則動態生成）")]
         public GameObject panelRoot;
@@ -135,12 +139,14 @@ namespace X
             if (teleporter != null)
             {
                 teleporter.StartTeleport(sceneId, roomIndex);
+                onTeleport?.Invoke();
                 ShowFeedback($"✓ 傳送中 → 場景 {sceneId} 房間 {roomIndex}");
                 return;
             }
             if (roomUIManager != null)
             {
                 roomUIManager.TransitionToBigScene(sceneId, roomIndex);
+                onTeleport?.Invoke();
                 ShowFeedback($"✓ 直接切換 → 場景 {sceneId} 房間 {roomIndex}");
             }
             else

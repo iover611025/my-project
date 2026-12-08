@@ -1,6 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
+using System.Collections;
 using System.Collections.Generic;
 
 namespace X
@@ -33,11 +34,6 @@ namespace X
         [Header("拾取物品清單（可新增多種不同物品）")]
         public List<PickupEntry> pickupItems = new List<PickupEntry>();
 
-        [Header("可選：需握持指定道具才能撿取")]
-        public bool requireHeldItem = false;
-        public int requiredHeldItemId = 0;
-        public bool consumeHeldItemOnPickup = false;
-
         [Header("拾取後事件（可選）")]
         [Tooltip("成功拾取後觸發，可在 Inspector 接任意 function（例如 GameStateManager.AddState）。")]
         public UnityEvent onPickedUp;
@@ -46,8 +42,34 @@ namespace X
         [Tooltip("勾選後，點擊拾取時同物件上的 UIDialogueTrigger 將不會觸發。\n注意：此元件必須排在 UIDialogueTrigger 之前（Inspector 上方）才有效。")]
         public bool suppressDialogueOnPickup = false;
 
+        [Header("拾取動畫設定（UI 物件）")]
+        [Tooltip("勾選後，拾取時會先播放移動與淡出動畫，結束後再跳出提示面板；取消勾選則直接跳出提示。")]
+        public bool playPickupAnimation = true;
+        [Tooltip("拾取時的相對位移（UI anchoredPosition 偏移量）")]
+        public Vector2 moveOffset = new Vector2(0f, 60f);
+        [Min(0f), Tooltip("位移動畫持續時間（秒）")]
+        public float moveDuration = 0.25f;
+        [Min(0f), Tooltip("開始變透明前的延遲時間（秒）；設為與 moveDuration 相同即為先移動再透明")]
+        public float fadeDelay = 0.25f;
+        [Min(0f), Tooltip("淡出變透明持續時間（秒）")]
+        public float fadeDuration = 0.25f;
+        [Range(0f, 1f), Tooltip("淡出後的目標透明度")]
+        public float targetAlpha = 0f;
+
+        private bool isPickingUp = false;
+
         public void OnPointerClick(PointerEventData eventData)
         {
+            TriggerPickup();
+        }
+
+        /// <summary>
+        /// 外部呼叫入口（可接在 Button.onClick、對話事件或其他腳本中觸發拾取）
+        /// </summary>
+        public void TriggerPickup()
+        {
+            if (isPickingUp) return;
+
             // 若啟用壓制，在拾取處理前先通知同物件的 UIDialogueTrigger 跳過這次點擊
             if (suppressDialogueOnPickup)
             {
@@ -79,16 +101,6 @@ namespace X
                 }
             }
 
-            // --- 需握持特定道具 ---
-            if (requireHeldItem)
-            {
-                var held = inventoryUI.GetHeldItemData();
-                if (held == null || held.id != requiredHeldItemId)
-                {
-                    Debug.Log("[Pickup] 握持的不是正確的道具，無法撿取！");
-                    return;
-                }
-            }
             // --- Default: auto-move item into first empty inventory slot even when holding ---
 
             ExecutePickup(inventoryUI);
@@ -122,7 +134,80 @@ namespace X
                 return;
             }
 
-            // 3. 逐一放入背包並顯示通知
+            // 3. 鎖定狀態；依設定決定先播放動畫或直接完成拾取
+            isPickingUp = true;
+            if (playPickupAnimation)
+                StartCoroutine(PickupSequence(inventoryUI, validEntries));
+            else
+                CompletePickup(inventoryUI, validEntries);
+        }
+
+        private IEnumerator PickupSequence(InventoryUI inventoryUI, List<(ItemData data, int qty)> validEntries)
+        {
+            var rectTransform = GetComponent<RectTransform>();
+            var canvasGroup = GetComponent<CanvasGroup>();
+            if (canvasGroup == null)
+                canvasGroup = gameObject.AddComponent<CanvasGroup>();
+
+            // 動畫期間關閉射線阻擋，避免重複點擊
+            canvasGroup.blocksRaycasts = false;
+
+            Vector2 startAnchoredPos = rectTransform != null ? rectTransform.anchoredPosition : (Vector2)transform.localPosition;
+            Vector2 endAnchoredPos = startAnchoredPos + moveOffset;
+            float startAlpha = canvasGroup.alpha;
+
+            float totalDuration = Mathf.Max(moveDuration, fadeDelay + fadeDuration);
+            float elapsed = 0f;
+
+            while (elapsed < totalDuration)
+            {
+                elapsed += Time.deltaTime;
+
+                // 位移進度
+                if (moveDuration > 0f)
+                {
+                    float moveT = Mathf.Clamp01(elapsed / moveDuration);
+                    float smoothMoveT = Mathf.SmoothStep(0f, 1f, moveT);
+                    Vector2 currentPos = Vector2.Lerp(startAnchoredPos, endAnchoredPos, smoothMoveT);
+                    if (rectTransform != null)
+                        rectTransform.anchoredPosition = currentPos;
+                    else
+                        transform.localPosition = currentPos;
+                }
+                else
+                {
+                    if (rectTransform != null)
+                        rectTransform.anchoredPosition = endAnchoredPos;
+                    else
+                        transform.localPosition = endAnchoredPos;
+                }
+
+                // 透明淡出進度（獨立計時）
+                if (elapsed >= fadeDelay)
+                {
+                    float fadeElapsed = elapsed - fadeDelay;
+                    float fadeT = fadeDuration > 0f ? Mathf.Clamp01(fadeElapsed / fadeDuration) : 1f;
+                    float smoothFadeT = Mathf.SmoothStep(0f, 1f, fadeT);
+                    canvasGroup.alpha = Mathf.Lerp(startAlpha, targetAlpha, smoothFadeT);
+                }
+
+                yield return null;
+            }
+
+            // 確保最終位置與透明度精確到位
+            if (rectTransform != null)
+                rectTransform.anchoredPosition = endAnchoredPos;
+            else
+                transform.localPosition = endAnchoredPos;
+            canvasGroup.alpha = targetAlpha;
+
+            // 4. 動畫結束後：執行入包、提示與銷毀
+            CompletePickup(inventoryUI, validEntries);
+        }
+
+        private void CompletePickup(InventoryUI inventoryUI, List<(ItemData data, int qty)> validEntries)
+        {
+            // 逐一放入背包並顯示提示面板
             foreach (var (data, qty) in validEntries)
             {
                 inventoryUI.AddItemToSlot(data, qty);
@@ -131,11 +216,7 @@ namespace X
                     PickupNotificationUI.Instance.ShowNotification(data, qty);
             }
 
-            // 4. 消耗握持道具（若有設定）
-            if (consumeHeldItemOnPickup && !inventoryUI.IsHeldEmpty())
-                inventoryUI.ClearHeldItem();
-
-            // 5. 觸發拾取後事件
+            // 觸發拾取後事件
             onPickedUp?.Invoke();
 
             Destroy(gameObject);

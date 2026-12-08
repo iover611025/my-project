@@ -6,9 +6,9 @@ using System.Collections.Generic;
 namespace X
 {
     /// <summary>
-    /// 指定道具互動觸發器：持有指定道具 + 開啟指定 UI 目標。
+    /// 指定道具互動觸發器：拖動指定道具放置於此 UI 上 + 開啟指定 UI 目標。
     /// </summary>
-    public class HeldItemTrigger : MonoBehaviour, IPointerClickHandler
+    public class HeldItemTrigger : MonoBehaviour, IDropHandler
     {
         [Header("道具設定")]
         [Tooltip("需要持有的 ID（可多個，任一符合即觸發）")]
@@ -53,15 +53,16 @@ namespace X
             }
         }
 
-        public void OnPointerClick(PointerEventData eventData)
+        public void OnDrop(PointerEventData eventData)
         {
             if (inventoryUI == null) return;
 
-            // 1. 取得當前持有道具
-            ItemData heldItem = inventoryUI.GetHeldItemData();
+            // 1. 取得當前正在拖動的道具
+            ItemData draggedItem = inventoryUI.GetDraggingItemData();
+            if (draggedItem == null) return;
 
             // 2. 判斷 ID 是否符合需求（任一 ID 符合即可）
-            if (heldItem != null && requiredItemIds != null && requiredItemIds.Contains(heldItem.id))
+            if (requiredItemIds != null && requiredItemIds.Contains(draggedItem.id))
             {
                 ExecuteTrigger();
             }
@@ -70,26 +71,25 @@ namespace X
                 // 不符合時播放失敗音效（選填）
                 PlayClip(failClip);
 
-                int currentHeldId = (heldItem != null) ? heldItem.id : 0;
                 string requiredList = (requiredItemIds != null && requiredItemIds.Count > 0)
                     ? string.Join(", ", requiredItemIds)
                     : "（未設定）";
-                Debug.Log($"[HeldItemTrigger] 道具不符合！需要 ID:[{requiredList}]，當前持有 ID:{currentHeldId}");
+                Debug.Log($"[HeldItemTrigger] 道具不符合！需要 ID:[{requiredList}]，當前拖動 ID:{draggedItem.id}");
             }
         }
 
         /// <summary>
-        /// 觸發後的完整流程。
+        /// 觸發後的完整流程（亦可供外部腳本或事件直接呼叫）。
         /// </summary>
-        private void ExecuteTrigger()
+        public void ExecuteTrigger()
         {
             // 1. 播放成功音效
             PlayClip(successClip);
 
-            // 2. 消耗道具
+            // 2. 消耗道具（每次扣除 1 個）
             if (consumeItem)
             {
-                inventoryUI.ClearHeldItem();
+                inventoryUI.ConsumeDraggingItem(1);
             }
 
             // 3. 逐一開啟目標物件，並同步 RoomManager

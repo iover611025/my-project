@@ -405,6 +405,7 @@ MonoBehaviour:
   displayDuration: 5
   useFixedPosition: 1
   targetPosition: {x: -300, y: -200}
+  triggerOnClick: 1
   triggerOnEnable: 0
 --- !u!114 &9172416
 MonoBehaviour:
@@ -1965,6 +1966,7 @@ MonoBehaviour:
   displayDuration: 2.5
   useFixedPosition: 1
   targetPosition: {x: 0, y: -350}
+  triggerOnClick: 1
   triggerOnEnable: 0
 --- !u!114 &60027833
 MonoBehaviour:
@@ -3280,6 +3282,7 @@ MonoBehaviour:
   displayDuration: 5
   useFixedPosition: 1
   targetPosition: {x: -300, y: -200}
+  triggerOnClick: 1
   triggerOnEnable: 0
 --- !u!114 &136662849
 MonoBehaviour:
@@ -4436,8 +4439,40 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::X.PanelActivator
   panelToOpen: {fileID: 1196177159}
   disableSwayOnOpen: 1
+  targetCamera: {fileID: 9793145}
+  enableZoomEffect: 1
+  lensZoomAmount: -0.25
+  zoomDuration: 0.25
+  zoomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  useBlackFade: 1
+  fadeInDuration: 0.15
+  blackStayDuration: 0.05
+  fadeOutDuration: 0.15
   returnPrefab: {fileID: 2583643597927217743, guid: de4e1e28e1737154f9a6c6bf26adb30e, type: 3}
-  returnParentCanvas: {fileID: 0}
+  returnParentCanvas: {fileID: 684454320}
   revealRadius: 300
   minAlpha: 0
   maxAlpha: 1
@@ -4447,8 +4482,8 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 0
       value: 0
-      inSlope: 2
-      outSlope: 2
+      inSlope: 0
+      outSlope: 0
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
@@ -4607,11 +4642,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3ab0498f53cda8841b25636fec705a8b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::X.UIDialogueTrigger
-  content: 
+  content: "\u8AFE\u7DAD\u62C9\u7B26\u865F\uFF0C\u70BA\u4EC0\u9EBC\u5728\u9019\u88E1\uFF1F"
   displayDuration: 5
   useFixedPosition: 1
   targetPosition: {x: -300, y: -200}
-  triggerOnEnable: 0
+  triggerOnClick: 0
+  triggerOnEnable: 1
 --- !u!114 &172984806
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4619,7 +4655,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 172984799}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7a52aa638af41e14a8fe7f8923c5c4ab, type: 3}
   m_Name: 
@@ -4790,6 +4826,7 @@ MonoBehaviour:
   displayDuration: 5
   useFixedPosition: 1
   targetPosition: {x: -300, y: -200}
+  triggerOnClick: 1
   triggerOnEnable: 0
 --- !u!1 &175972994
 GameObject:
@@ -5937,6 +5974,7 @@ MonoBehaviour:
   displayDuration: 2.5
   useFixedPosition: 1
   targetPosition: {x: 0, y: -350}
+  triggerOnClick: 1
   triggerOnEnable: 0
 --- !u!1 &231119222
 GameObject:
@@ -6143,6 +6181,7 @@ MonoBehaviour:
   displayDuration: 5
   useFixedPosition: 1
   targetPosition: {x: -300, y: -200}
+  triggerOnClick: 1
   triggerOnEnable: 0
 --- !u!114 &236095089
 MonoBehaviour:
@@ -6328,6 +6367,7 @@ MonoBehaviour:
   displayDuration: 5
   useFixedPosition: 1
   targetPosition: {x: -300, y: -200}
+  triggerOnClick: 1
   triggerOnEnable: 0
 --- !u!1 &248871436
 GameObject:
@@ -6420,6 +6460,38 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::X.PanelActivator
   panelToOpen: {fileID: 1156814902}
   disableSwayOnOpen: 0
+  targetCamera: {fileID: 9793145}
+  enableZoomEffect: 1
+  lensZoomAmount: -0.25
+  zoomDuration: 0.25
+  zoomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  useBlackFade: 1
+  fadeInDuration: 0.15
+  blackStayDuration: 0.05
+  fadeOutDuration: 0.15
   returnPrefab: {fileID: 2583643597927217743, guid: de4e1e28e1737154f9a6c6bf26adb30e, type: 3}
   returnParentCanvas: {fileID: 684454320}
   revealRadius: 300
@@ -6431,8 +6503,8 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 0
       value: 0
-      inSlope: 2
-      outSlope: 2
+      inSlope: 0
+      outSlope: 0
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
@@ -7012,6 +7084,7 @@ MonoBehaviour:
   displayDuration: 2.5
   useFixedPosition: 1
   targetPosition: {x: 0, y: -350}
+  triggerOnClick: 1
   triggerOnEnable: 0
 --- !u!1 &267807584
 GameObject:
@@ -9525,6 +9598,38 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::X.PanelActivator
   panelToOpen: {fileID: 1567188181}
   disableSwayOnOpen: 0
+  targetCamera: {fileID: 9793145}
+  enableZoomEffect: 1
+  lensZoomAmount: -0.25
+  zoomDuration: 0.25
+  zoomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  useBlackFade: 1
+  fadeInDuration: 0.15
+  blackStayDuration: 0.05
+  fadeOutDuration: 0.15
   returnPrefab: {fileID: 2583643597927217743, guid: de4e1e28e1737154f9a6c6bf26adb30e, type: 3}
   returnParentCanvas: {fileID: 684454320}
   revealRadius: 300
@@ -9536,8 +9641,8 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 0
       value: 0
-      inSlope: 2
-      outSlope: 2
+      inSlope: 0
+      outSlope: 0
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
@@ -9878,6 +9983,7 @@ MonoBehaviour:
   displayDuration: 3
   useFixedPosition: 1
   targetPosition: {x: 0, y: 0}
+  triggerOnClick: 1
   triggerOnEnable: 0
 --- !u!114 &392973002
 MonoBehaviour:
@@ -10352,6 +10458,38 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::X.PanelActivator
   panelToOpen: {fileID: 1442181136}
   disableSwayOnOpen: 1
+  targetCamera: {fileID: 9793145}
+  enableZoomEffect: 1
+  lensZoomAmount: -0.25
+  zoomDuration: 0.25
+  zoomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  useBlackFade: 1
+  fadeInDuration: 0.15
+  blackStayDuration: 0.05
+  fadeOutDuration: 0.15
   returnPrefab: {fileID: 2583643597927217743, guid: de4e1e28e1737154f9a6c6bf26adb30e, type: 3}
   returnParentCanvas: {fileID: 684454320}
   revealRadius: 300
@@ -10363,8 +10501,8 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 0
       value: 0
-      inSlope: 2
-      outSlope: 2
+      inSlope: 0
+      outSlope: 0
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
@@ -11644,6 +11782,7 @@ MonoBehaviour:
   displayDuration: 5
   useFixedPosition: 1
   targetPosition: {x: -300, y: -200}
+  triggerOnClick: 1
   triggerOnEnable: 0
 --- !u!1 &465347120
 GameObject:
@@ -11952,6 +12091,38 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::X.PanelActivator
   panelToOpen: {fileID: 1078323721}
   disableSwayOnOpen: 1
+  targetCamera: {fileID: 9793145}
+  enableZoomEffect: 1
+  lensZoomAmount: -0.25
+  zoomDuration: 0.25
+  zoomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  useBlackFade: 1
+  fadeInDuration: 0.15
+  blackStayDuration: 0.05
+  fadeOutDuration: 0.15
   returnPrefab: {fileID: 2583643597927217743, guid: de4e1e28e1737154f9a6c6bf26adb30e, type: 3}
   returnParentCanvas: {fileID: 684454320}
   revealRadius: 300
@@ -11963,8 +12134,8 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 0
       value: 0
-      inSlope: 2
-      outSlope: 2
+      inSlope: 0
+      outSlope: 0
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
@@ -13076,6 +13247,7 @@ MonoBehaviour:
   displayDuration: 2.5
   useFixedPosition: 1
   targetPosition: {x: 0, y: -350}
+  triggerOnClick: 1
   triggerOnEnable: 0
 --- !u!114 &499715891
 MonoBehaviour:
@@ -13701,6 +13873,7 @@ MonoBehaviour:
   displayDuration: 5
   useFixedPosition: 1
   targetPosition: {x: -300, y: -200}
+  triggerOnClick: 1
   triggerOnEnable: 0
 --- !u!1 &525341233
 GameObject:
@@ -14202,9 +14375,6 @@ MonoBehaviour:
   pickupItems:
   - itemID: 7
     amount: 1
-  requireHeldItem: 0
-  requiredHeldItemId: 0
-  consumeHeldItemOnPickup: 0
   onPickedUp:
     m_PersistentCalls:
       m_Calls:
@@ -14221,6 +14391,12 @@ MonoBehaviour:
           m_BoolArgument: 1
         m_CallState: 2
   suppressDialogueOnPickup: 0
+  playPickupAnimation: 1
+  moveOffset: {x: 0, y: 60}
+  moveDuration: 0.25
+  fadeDelay: 0.25
+  fadeDuration: 0.25
+  targetAlpha: 0
 --- !u!114 &549182848
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14626,6 +14802,7 @@ MonoBehaviour:
   displayDuration: 3.2
   useFixedPosition: 1
   targetPosition: {x: 0, y: -300}
+  triggerOnClick: 1
   triggerOnEnable: 1
 --- !u!114 &552236649
 MonoBehaviour:
@@ -15165,6 +15342,7 @@ MonoBehaviour:
   displayDuration: 3
   useFixedPosition: 1
   targetPosition: {x: 0, y: 0}
+  triggerOnClick: 1
   triggerOnEnable: 0
 --- !u!114 &556306083
 MonoBehaviour:
@@ -16157,6 +16335,7 @@ MonoBehaviour:
   displayDuration: 5
   useFixedPosition: 1
   targetPosition: {x: 0, y: -300}
+  triggerOnClick: 1
   triggerOnEnable: 0
 --- !u!1 &579254206
 GameObject:
@@ -17113,6 +17292,7 @@ MonoBehaviour:
   displayDuration: 2.5
   useFixedPosition: 1
   targetPosition: {x: 0, y: -350}
+  triggerOnClick: 1
   triggerOnEnable: 0
 --- !u!1 &637905946
 GameObject:
@@ -18206,6 +18386,7 @@ MonoBehaviour:
   displayDuration: 5
   useFixedPosition: 1
   targetPosition: {x: -300, y: -200}
+  triggerOnClick: 1
   triggerOnEnable: 0
 --- !u!1 &684454319
 GameObject:
@@ -19409,6 +19590,38 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::X.PanelActivator
   panelToOpen: {fileID: 332297378}
   disableSwayOnOpen: 0
+  targetCamera: {fileID: 9793145}
+  enableZoomEffect: 1
+  lensZoomAmount: -0.25
+  zoomDuration: 0.25
+  zoomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  useBlackFade: 1
+  fadeInDuration: 0.15
+  blackStayDuration: 0.05
+  fadeOutDuration: 0.15
   returnPrefab: {fileID: 2583643597927217743, guid: de4e1e28e1737154f9a6c6bf26adb30e, type: 3}
   returnParentCanvas: {fileID: 684454320}
   revealRadius: 300
@@ -19420,8 +19633,8 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 0
       value: 0
-      inSlope: 2
-      outSlope: 2
+      inSlope: 0
+      outSlope: 0
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
@@ -20180,6 +20393,7 @@ MonoBehaviour:
   displayDuration: 2.5
   useFixedPosition: 1
   targetPosition: {x: 0, y: -350}
+  triggerOnClick: 1
   triggerOnEnable: 0
 --- !u!114 &749944188
 MonoBehaviour:
@@ -21943,13 +22157,16 @@ MonoBehaviour:
   pickupItems:
   - itemID: 5
     amount: 1
-  requireHeldItem: 0
-  requiredHeldItemId: 0
-  consumeHeldItemOnPickup: 0
   onPickedUp:
     m_PersistentCalls:
       m_Calls: []
   suppressDialogueOnPickup: 0
+  playPickupAnimation: 1
+  moveOffset: {x: 0, y: 60}
+  moveDuration: 0.25
+  fadeDelay: 0.25
+  fadeDuration: 0.25
+  targetAlpha: 0
 --- !u!114 &823146469
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22445,7 +22662,6 @@ GameObject:
   - component: {fileID: 834363204}
   - component: {fileID: 834363203}
   - component: {fileID: 834363202}
-  - component: {fileID: 834363206}
   - component: {fileID: 834363208}
   - component: {fileID: 834363207}
   m_Layer: 0
@@ -22532,6 +22748,38 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::X.PanelActivator
   panelToOpen: {fileID: 1779603503}
   disableSwayOnOpen: 1
+  targetCamera: {fileID: 9793145}
+  enableZoomEffect: 1
+  lensZoomAmount: -0.25
+  zoomDuration: 0.25
+  zoomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  useBlackFade: 1
+  fadeInDuration: 0.15
+  blackStayDuration: 0.05
+  fadeOutDuration: 0.15
   returnPrefab: {fileID: 2583643597927217743, guid: de4e1e28e1737154f9a6c6bf26adb30e, type: 3}
   returnParentCanvas: {fileID: 684454320}
   revealRadius: 300
@@ -22543,8 +22791,8 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 0
       value: 0
-      inSlope: 2
-      outSlope: 2
+      inSlope: 0
+      outSlope: 0
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
@@ -22599,23 +22847,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 834363200}
   m_CullTransparentMesh: 1
---- !u!114 &834363206
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 834363200}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3ab0498f53cda8841b25636fec705a8b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::X.UIDialogueTrigger
-  content: "\u8AFE\u7DAD\u62C9\u7B26\u865F\uFF0C\u70BA\u4EC0\u9EBC\u5728\u9019\u88E1\uFF1F"
-  displayDuration: 5
-  useFixedPosition: 1
-  targetPosition: {x: -300, y: -200}
-  triggerOnEnable: 0
 --- !u!114 &834363207
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22743,6 +22974,38 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::X.PanelActivator
   panelToOpen: {fileID: 1313625851}
   disableSwayOnOpen: 1
+  targetCamera: {fileID: 9793145}
+  enableZoomEffect: 1
+  lensZoomAmount: -0.25
+  zoomDuration: 0.25
+  zoomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  useBlackFade: 1
+  fadeInDuration: 0.15
+  blackStayDuration: 0.05
+  fadeOutDuration: 0.15
   returnPrefab: {fileID: 2583643597927217743, guid: de4e1e28e1737154f9a6c6bf26adb30e, type: 3}
   returnParentCanvas: {fileID: 684454320}
   revealRadius: 300
@@ -22754,8 +23017,8 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 0
       value: 0
-      inSlope: 2
-      outSlope: 2
+      inSlope: 0
+      outSlope: 0
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
@@ -22890,37 +23153,37 @@ MonoBehaviour:
   maxWidth: 1000
   Groups: []
   Unclassified:
-  - receiver: {fileID: 583684229}
-    matchedReporters: []
-  - receiver: {fileID: 868964021}
-    matchedReporters:
-    - {fileID: 13684349}
-  - receiver: {fileID: 94941330}
-    matchedReporters:
-    - {fileID: 749944191}
-    - {fileID: 499715894}
-    - {fileID: 1061995708}
-  - receiver: {fileID: 555224609}
-    matchedReporters:
-    - {fileID: 1600353975}
-    - {fileID: 266179275}
-  - receiver: {fileID: 1234551758}
-    matchedReporters:
-    - {fileID: 1156814906}
-    - {fileID: 1758262837}
-    - {fileID: 719423706}
   - receiver: {fileID: 526339760}
     matchedReporters:
     - {fileID: 230872670}
     - {fileID: 1234551757}
     - {fileID: 60027833}
+  - receiver: {fileID: 868964021}
+    matchedReporters:
+    - {fileID: 13684349}
   - receiver: {fileID: 701231911}
     matchedReporters:
     - {fileID: 161448338}
+  - receiver: {fileID: 1234551758}
+    matchedReporters:
+    - {fileID: 1156814906}
+    - {fileID: 719423706}
+    - {fileID: 1758262837}
   - receiver: {fileID: 2041733225}
     matchedReporters:
-    - {fileID: 392973004}
     - {fileID: 1365287054}
+    - {fileID: 392973004}
+  - receiver: {fileID: 94941330}
+    matchedReporters:
+    - {fileID: 749944191}
+    - {fileID: 1061995708}
+    - {fileID: 499715894}
+  - receiver: {fileID: 583684229}
+    matchedReporters: []
+  - receiver: {fileID: 555224609}
+    matchedReporters:
+    - {fileID: 266179275}
+    - {fileID: 1600353975}
   HasScanned: 1
 --- !u!224 &839285271
 RectTransform:
@@ -24111,6 +24374,38 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::X.PanelActivator
   panelToOpen: {fileID: 2091823956}
   disableSwayOnOpen: 0
+  targetCamera: {fileID: 9793145}
+  enableZoomEffect: 1
+  lensZoomAmount: -0.25
+  zoomDuration: 0.25
+  zoomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  useBlackFade: 1
+  fadeInDuration: 0.15
+  blackStayDuration: 0.05
+  fadeOutDuration: 0.15
   returnPrefab: {fileID: 2583643597927217743, guid: de4e1e28e1737154f9a6c6bf26adb30e, type: 3}
   returnParentCanvas: {fileID: 684454320}
   revealRadius: 300
@@ -24122,8 +24417,8 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 0
       value: 0
-      inSlope: 2
-      outSlope: 2
+      inSlope: 0
+      outSlope: 0
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
@@ -24910,6 +25205,7 @@ MonoBehaviour:
   displayDuration: 5
   useFixedPosition: 1
   targetPosition: {x: -300, y: -200}
+  triggerOnClick: 1
   triggerOnEnable: 0
 --- !u!114 &922224788
 MonoBehaviour:
@@ -25954,6 +26250,38 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::X.PanelActivator
   panelToOpen: {fileID: 78969383}
   disableSwayOnOpen: 0
+  targetCamera: {fileID: 9793145}
+  enableZoomEffect: 1
+  lensZoomAmount: -0.25
+  zoomDuration: 0.25
+  zoomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  useBlackFade: 1
+  fadeInDuration: 0.15
+  blackStayDuration: 0.05
+  fadeOutDuration: 0.15
   returnPrefab: {fileID: 2583643597927217743, guid: de4e1e28e1737154f9a6c6bf26adb30e, type: 3}
   returnParentCanvas: {fileID: 684454320}
   revealRadius: 300
@@ -25965,8 +26293,8 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 0
       value: 0
-      inSlope: 2
-      outSlope: 2
+      inSlope: 0
+      outSlope: 0
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
@@ -27818,9 +28146,6 @@ MonoBehaviour:
   pickupItems:
   - itemID: 11
     amount: 1
-  requireHeldItem: 0
-  requiredHeldItemId: 0
-  consumeHeldItemOnPickup: 0
   onPickedUp:
     m_PersistentCalls:
       m_Calls:
@@ -27837,6 +28162,12 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   suppressDialogueOnPickup: 0
+  playPickupAnimation: 1
+  moveOffset: {x: 0, y: 60}
+  moveDuration: 0.25
+  fadeDelay: 0.25
+  fadeDuration: 0.25
+  targetAlpha: 0
 --- !u!114 &1030658109
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -28401,6 +28732,7 @@ MonoBehaviour:
   displayDuration: 3
   useFixedPosition: 1
   targetPosition: {x: 0, y: 0}
+  triggerOnClick: 1
   triggerOnEnable: 0
 --- !u!1 &1059326709
 GameObject:
@@ -28594,6 +28926,7 @@ MonoBehaviour:
   displayDuration: 2.5
   useFixedPosition: 1
   targetPosition: {x: 0, y: -350}
+  triggerOnClick: 1
   triggerOnEnable: 0
 --- !u!114 &1061995705
 MonoBehaviour:
@@ -29192,13 +29525,16 @@ MonoBehaviour:
   pickupItems:
   - itemID: 12
     amount: 1
-  requireHeldItem: 0
-  requiredHeldItemId: 0
-  consumeHeldItemOnPickup: 0
   onPickedUp:
     m_PersistentCalls:
       m_Calls: []
   suppressDialogueOnPickup: 0
+  playPickupAnimation: 0
+  moveOffset: {x: 0, y: 60}
+  moveDuration: 0.25
+  fadeDelay: 0.25
+  fadeDuration: 0.25
+  targetAlpha: 0
 --- !u!1 &1085026169
 GameObject:
   m_ObjectHideFlags: 0
@@ -29321,6 +29657,7 @@ MonoBehaviour:
   displayDuration: 4
   useFixedPosition: 1
   targetPosition: {x: 0, y: -300}
+  triggerOnClick: 1
   triggerOnEnable: 1
 --- !u!1 &1085919187
 GameObject:
@@ -29812,6 +30149,7 @@ MonoBehaviour:
   displayDuration: 2.5
   useFixedPosition: 1
   targetPosition: {x: 0, y: -350}
+  triggerOnClick: 1
   triggerOnEnable: 0
 --- !u!114 &1104806803
 MonoBehaviour:
@@ -30830,6 +31168,38 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::X.PanelActivator
   panelToOpen: {fileID: 719423702}
   disableSwayOnOpen: 0
+  targetCamera: {fileID: 9793145}
+  enableZoomEffect: 1
+  lensZoomAmount: -0.25
+  zoomDuration: 0.25
+  zoomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  useBlackFade: 1
+  fadeInDuration: 0.15
+  blackStayDuration: 0.05
+  fadeOutDuration: 0.15
   returnPrefab: {fileID: 2583643597927217743, guid: de4e1e28e1737154f9a6c6bf26adb30e, type: 3}
   returnParentCanvas: {fileID: 684454320}
   revealRadius: 300
@@ -30841,8 +31211,8 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 0
       value: 0
-      inSlope: 2
-      outSlope: 2
+      inSlope: 0
+      outSlope: 0
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
@@ -30951,6 +31321,7 @@ MonoBehaviour:
   displayDuration: 5
   useFixedPosition: 1
   targetPosition: {x: 0, y: -300}
+  triggerOnClick: 1
   triggerOnEnable: 0
 --- !u!1 &1168558269
 GameObject:
@@ -31304,6 +31675,7 @@ MonoBehaviour:
   displayDuration: 5
   useFixedPosition: 1
   targetPosition: {x: -300, y: -200}
+  triggerOnClick: 1
   triggerOnEnable: 0
 --- !u!114 &1178079538
 MonoBehaviour:
@@ -31707,6 +32079,38 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::X.PanelActivator
   panelToOpen: {fileID: 1168846587}
   disableSwayOnOpen: 0
+  targetCamera: {fileID: 9793145}
+  enableZoomEffect: 1
+  lensZoomAmount: -0.25
+  zoomDuration: 0.25
+  zoomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  useBlackFade: 1
+  fadeInDuration: 0.15
+  blackStayDuration: 0.05
+  fadeOutDuration: 0.15
   returnPrefab: {fileID: 2583643597927217743, guid: de4e1e28e1737154f9a6c6bf26adb30e, type: 3}
   returnParentCanvas: {fileID: 684454320}
   revealRadius: 300
@@ -31718,8 +32122,8 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 0
       value: 0
-      inSlope: 2
-      outSlope: 2
+      inSlope: 0
+      outSlope: 0
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
@@ -31791,13 +32195,16 @@ MonoBehaviour:
   pickupItems:
   - itemID: 10
     amount: 1
-  requireHeldItem: 0
-  requiredHeldItemId: 0
-  consumeHeldItemOnPickup: 0
   onPickedUp:
     m_PersistentCalls:
       m_Calls: []
   suppressDialogueOnPickup: 0
+  playPickupAnimation: 0
+  moveOffset: {x: 0, y: 60}
+  moveDuration: 0.25
+  fadeDelay: 0.25
+  fadeDuration: 0.25
+  targetAlpha: 0
 --- !u!114 &1184506225
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32211,6 +32618,38 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::X.PanelActivator
   panelToOpen: {fileID: 1442181136}
   disableSwayOnOpen: 1
+  targetCamera: {fileID: 9793145}
+  enableZoomEffect: 1
+  lensZoomAmount: -0.25
+  zoomDuration: 0.25
+  zoomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  useBlackFade: 1
+  fadeInDuration: 0.15
+  blackStayDuration: 0.05
+  fadeOutDuration: 0.15
   returnPrefab: {fileID: 2583643597927217743, guid: de4e1e28e1737154f9a6c6bf26adb30e, type: 3}
   returnParentCanvas: {fileID: 684454320}
   revealRadius: 300
@@ -32222,8 +32661,8 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 0
       value: 0
-      inSlope: 2
-      outSlope: 2
+      inSlope: 0
+      outSlope: 0
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
@@ -32923,6 +33362,7 @@ MonoBehaviour:
   displayDuration: 2.5
   useFixedPosition: 1
   targetPosition: {x: 0, y: -350}
+  triggerOnClick: 1
   triggerOnEnable: 0
 --- !u!1 &1234551755
 GameObject:
@@ -33548,13 +33988,16 @@ MonoBehaviour:
   pickupItems:
   - itemID: 14
     amount: 1
-  requireHeldItem: 0
-  requiredHeldItemId: 0
-  consumeHeldItemOnPickup: 0
   onPickedUp:
     m_PersistentCalls:
       m_Calls: []
   suppressDialogueOnPickup: 0
+  playPickupAnimation: 1
+  moveOffset: {x: 0, y: 60}
+  moveDuration: 0.25
+  fadeDelay: 0.25
+  fadeDuration: 0.25
+  targetAlpha: 0
 --- !u!114 &1250631427
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34040,6 +34483,7 @@ MonoBehaviour:
   displayDuration: 2.5
   useFixedPosition: 1
   targetPosition: {x: 0, y: -350}
+  triggerOnClick: 1
   triggerOnEnable: 0
 --- !u!1 &1273348850
 GameObject:
@@ -35494,7 +35938,7 @@ MonoBehaviour:
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
   m_DynamicPixelsPerUnit: 1
-  m_PresetInfoIsWorld: 1
+  m_PresetInfoIsWorld: 0
 --- !u!223 &1333010909
 Canvas:
   m_ObjectHideFlags: 0
@@ -36654,6 +37098,7 @@ MonoBehaviour:
   displayDuration: 2.5
   useFixedPosition: 1
   targetPosition: {x: 0, y: -350}
+  triggerOnClick: 1
   triggerOnEnable: 0
 --- !u!114 &1365287050
 MonoBehaviour:
@@ -36934,6 +37379,38 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::X.PanelActivator
   panelToOpen: {fileID: 1276514366}
   disableSwayOnOpen: 0
+  targetCamera: {fileID: 9793145}
+  enableZoomEffect: 1
+  lensZoomAmount: -0.25
+  zoomDuration: 0.25
+  zoomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  useBlackFade: 1
+  fadeInDuration: 0.15
+  blackStayDuration: 0.05
+  fadeOutDuration: 0.15
   returnPrefab: {fileID: 2583643597927217743, guid: de4e1e28e1737154f9a6c6bf26adb30e, type: 3}
   returnParentCanvas: {fileID: 684454320}
   revealRadius: 300
@@ -36945,8 +37422,8 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 0
       value: 0
-      inSlope: 2
-      outSlope: 2
+      inSlope: 0
+      outSlope: 0
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
@@ -37526,6 +38003,7 @@ MonoBehaviour:
   displayDuration: 2.5
   useFixedPosition: 1
   targetPosition: {x: 0, y: -350}
+  triggerOnClick: 1
   triggerOnEnable: 0
 --- !u!1 &1397307647
 GameObject:
@@ -38028,6 +38506,38 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::X.PanelActivator
   panelToOpen: {fileID: 1885022682}
   disableSwayOnOpen: 1
+  targetCamera: {fileID: 9793145}
+  enableZoomEffect: 1
+  lensZoomAmount: -0.25
+  zoomDuration: 0.25
+  zoomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  useBlackFade: 1
+  fadeInDuration: 0.15
+  blackStayDuration: 0.05
+  fadeOutDuration: 0.15
   returnPrefab: {fileID: 2583643597927217743, guid: de4e1e28e1737154f9a6c6bf26adb30e, type: 3}
   returnParentCanvas: {fileID: 684454320}
   revealRadius: 300
@@ -38039,8 +38549,8 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 0
       value: 0
-      inSlope: 2
-      outSlope: 2
+      inSlope: 0
+      outSlope: 0
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
@@ -39970,6 +40480,7 @@ MonoBehaviour:
   displayDuration: 2.5
   useFixedPosition: 1
   targetPosition: {x: 0, y: -350}
+  triggerOnClick: 1
   triggerOnEnable: 0
 --- !u!114 &1449035735
 MonoBehaviour:
@@ -40748,6 +41259,33 @@ MonoBehaviour:
   inventoryUI: {fileID: 140565330}
   itemDatabase: {fileID: 11400000, guid: 4656d66e0406add4d996b89a05d3cceb, type: 2}
   teleporter: {fileID: 1485478252}
+  onTeleport:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1562183094}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 1682618798}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   panelRoot: {fileID: 0}
   panelWidth: 380
   panelHeight: 500
@@ -41782,6 +42320,38 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::X.PanelActivator
   panelToOpen: {fileID: 203849552}
   disableSwayOnOpen: 0
+  targetCamera: {fileID: 9793145}
+  enableZoomEffect: 1
+  lensZoomAmount: -0.25
+  zoomDuration: 0.25
+  zoomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  useBlackFade: 1
+  fadeInDuration: 0.15
+  blackStayDuration: 0.05
+  fadeOutDuration: 0.15
   returnPrefab: {fileID: 2583643597927217743, guid: de4e1e28e1737154f9a6c6bf26adb30e, type: 3}
   returnParentCanvas: {fileID: 684454320}
   revealRadius: 300
@@ -41793,8 +42363,8 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 0
       value: 0
-      inSlope: 2
-      outSlope: 2
+      inSlope: 0
+      outSlope: 0
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
@@ -42273,6 +42843,38 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::X.PanelActivator
   panelToOpen: {fileID: 254453885}
   disableSwayOnOpen: 1
+  targetCamera: {fileID: 9793145}
+  enableZoomEffect: 1
+  lensZoomAmount: -0.25
+  zoomDuration: 0.25
+  zoomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  useBlackFade: 1
+  fadeInDuration: 0.15
+  blackStayDuration: 0.05
+  fadeOutDuration: 0.15
   returnPrefab: {fileID: 2583643597927217743, guid: de4e1e28e1737154f9a6c6bf26adb30e, type: 3}
   returnParentCanvas: {fileID: 684454320}
   revealRadius: 300
@@ -42284,8 +42886,8 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 0
       value: 0
-      inSlope: 2
-      outSlope: 2
+      inSlope: 0
+      outSlope: 0
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
@@ -43212,6 +43814,7 @@ GameObject:
   - component: {fileID: 1567057441}
   - component: {fileID: 1567057447}
   - component: {fileID: 1567057446}
+  - component: {fileID: 1567057448}
   m_Layer: 0
   m_Name: "\u82B1\u76C6\u62FE\u53D6\u5340\u57DF"
   m_TagString: Untagged
@@ -43257,9 +43860,6 @@ MonoBehaviour:
     amount: 1
   - itemID: 9
     amount: 1
-  requireHeldItem: 1
-  requiredHeldItemId: 3
-  consumeHeldItemOnPickup: 1
   onPickedUp:
     m_PersistentCalls:
       m_Calls:
@@ -43312,6 +43912,12 @@ MonoBehaviour:
           m_BoolArgument: 1
         m_CallState: 2
   suppressDialogueOnPickup: 0
+  playPickupAnimation: 0
+  moveOffset: {x: 0, y: 60}
+  moveDuration: 0.25
+  fadeDelay: 0.25
+  fadeDuration: 0.25
+  targetAlpha: 0
 --- !u!114 &1567057442
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -43366,6 +43972,7 @@ MonoBehaviour:
   displayDuration: 3
   useFixedPosition: 1
   targetPosition: {x: 0, y: 0}
+  triggerOnClick: 1
   triggerOnEnable: 0
 --- !u!114 &1567057447
 MonoBehaviour:
@@ -43381,6 +43988,42 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::X.StateReporter
   stateToReport: "\u5075\u6E2C_\u62FE\u53D6\u9053\u5177(\u5FBD\u7AE0)"
   reportOnEnable: 0
+--- !u!114 &1567057448
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1567057439}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f66677e792bd674eb639c64c8b02d19, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::X.HeldItemTrigger
+  requiredItemIds: 03000000
+  consumeItem: 1
+  panelsToOpen: []
+  objectsToDisable:
+  - {fileID: 0}
+  newZoomPanelToReplace: {fileID: 0}
+  successClip: {fileID: 0}
+  failClip: {fileID: 0}
+  volume: 1
+  onTriggered:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1567057441}
+        m_TargetAssemblyTypeName: X.PickupableItem, Assembly-CSharp
+        m_MethodName: TriggerPickup
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &1567188181
 GameObject:
   m_ObjectHideFlags: 0
@@ -43510,6 +44153,7 @@ MonoBehaviour:
   displayDuration: 2.5
   useFixedPosition: 1
   targetPosition: {x: 0, y: -350}
+  triggerOnClick: 1
   triggerOnEnable: 0
 --- !u!114 &1569346067
 MonoBehaviour:
@@ -44150,6 +44794,38 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::X.PanelActivator
   panelToOpen: {fileID: 1687672757}
   disableSwayOnOpen: 1
+  targetCamera: {fileID: 9793145}
+  enableZoomEffect: 1
+  lensZoomAmount: -0.25
+  zoomDuration: 0.25
+  zoomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  useBlackFade: 1
+  fadeInDuration: 0.15
+  blackStayDuration: 0.05
+  fadeOutDuration: 0.15
   returnPrefab: {fileID: 2583643597927217743, guid: de4e1e28e1737154f9a6c6bf26adb30e, type: 3}
   returnParentCanvas: {fileID: 684454320}
   revealRadius: 300
@@ -44161,8 +44837,8 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 0
       value: 0
-      inSlope: 2
-      outSlope: 2
+      inSlope: 0
+      outSlope: 0
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
@@ -44503,6 +45179,38 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::X.PanelActivator
   panelToOpen: {fileID: 434336593}
   disableSwayOnOpen: 0
+  targetCamera: {fileID: 9793145}
+  enableZoomEffect: 1
+  lensZoomAmount: -0.25
+  zoomDuration: 0.25
+  zoomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  useBlackFade: 1
+  fadeInDuration: 0.15
+  blackStayDuration: 0.05
+  fadeOutDuration: 0.15
   returnPrefab: {fileID: 2583643597927217743, guid: de4e1e28e1737154f9a6c6bf26adb30e, type: 3}
   returnParentCanvas: {fileID: 684454320}
   revealRadius: 300
@@ -44514,8 +45222,8 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 0
       value: 0
-      inSlope: 2
-      outSlope: 2
+      inSlope: 0
+      outSlope: 0
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
@@ -45941,13 +46649,16 @@ MonoBehaviour:
   pickupItems:
   - itemID: 8
     amount: 1
-  requireHeldItem: 0
-  requiredHeldItemId: 0
-  consumeHeldItemOnPickup: 0
   onPickedUp:
     m_PersistentCalls:
       m_Calls: []
   suppressDialogueOnPickup: 0
+  playPickupAnimation: 1
+  moveOffset: {x: 0, y: 60}
+  moveDuration: 0.25
+  fadeDelay: 0.25
+  fadeDuration: 0.25
+  targetAlpha: 0
 --- !u!114 &1661127121
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -46395,13 +47106,16 @@ MonoBehaviour:
   pickupItems:
   - itemID: 4
     amount: 1
-  requireHeldItem: 0
-  requiredHeldItemId: 0
-  consumeHeldItemOnPickup: 0
   onPickedUp:
     m_PersistentCalls:
       m_Calls: []
   suppressDialogueOnPickup: 0
+  playPickupAnimation: 1
+  moveOffset: {x: 0, y: 60}
+  moveDuration: 0.25
+  fadeDelay: 0.25
+  fadeDuration: 0.25
+  targetAlpha: 0
 --- !u!1 &1677618358
 GameObject:
   m_ObjectHideFlags: 0
@@ -46770,6 +47484,38 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::X.PanelActivator
   panelToOpen: {fileID: 1666800415}
   disableSwayOnOpen: 1
+  targetCamera: {fileID: 9793145}
+  enableZoomEffect: 1
+  lensZoomAmount: -0.25
+  zoomDuration: 0.25
+  zoomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  useBlackFade: 1
+  fadeInDuration: 0.15
+  blackStayDuration: 0.05
+  fadeOutDuration: 0.15
   returnPrefab: {fileID: 2583643597927217743, guid: de4e1e28e1737154f9a6c6bf26adb30e, type: 3}
   returnParentCanvas: {fileID: 684454320}
   revealRadius: 300
@@ -46781,8 +47527,8 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 0
       value: 0
-      inSlope: 2
-      outSlope: 2
+      inSlope: 0
+      outSlope: 0
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
@@ -47475,6 +48221,7 @@ MonoBehaviour:
   displayDuration: 4
   useFixedPosition: 1
   targetPosition: {x: 0, y: -300}
+  triggerOnClick: 1
   triggerOnEnable: 1
 --- !u!114 &1692012834
 MonoBehaviour:
@@ -48118,13 +48865,16 @@ MonoBehaviour:
   pickupItems:
   - itemID: 3
     amount: 1
-  requireHeldItem: 0
-  requiredHeldItemId: 0
-  consumeHeldItemOnPickup: 0
   onPickedUp:
     m_PersistentCalls:
       m_Calls: []
   suppressDialogueOnPickup: 0
+  playPickupAnimation: 1
+  moveOffset: {x: 0, y: 60}
+  moveDuration: 0.25
+  fadeDelay: 0.25
+  fadeDuration: 0.25
+  targetAlpha: 0
 --- !u!114 &1713034632
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -48924,6 +49674,38 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::X.PanelActivator
   panelToOpen: {fileID: 1618088234}
   disableSwayOnOpen: 1
+  targetCamera: {fileID: 9793145}
+  enableZoomEffect: 1
+  lensZoomAmount: -0.25
+  zoomDuration: 0.25
+  zoomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  useBlackFade: 1
+  fadeInDuration: 0.15
+  blackStayDuration: 0.05
+  fadeOutDuration: 0.15
   returnPrefab: {fileID: 2583643597927217743, guid: de4e1e28e1737154f9a6c6bf26adb30e, type: 3}
   returnParentCanvas: {fileID: 684454320}
   revealRadius: 300
@@ -48935,8 +49717,8 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 0
       value: 0
-      inSlope: 2
-      outSlope: 2
+      inSlope: 0
+      outSlope: 0
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
@@ -50083,6 +50865,38 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::X.PanelActivator
   panelToOpen: {fileID: 882413787}
   disableSwayOnOpen: 1
+  targetCamera: {fileID: 9793145}
+  enableZoomEffect: 1
+  lensZoomAmount: -0.25
+  zoomDuration: 0.25
+  zoomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  useBlackFade: 1
+  fadeInDuration: 0.15
+  blackStayDuration: 0.05
+  fadeOutDuration: 0.15
   returnPrefab: {fileID: 2583643597927217743, guid: de4e1e28e1737154f9a6c6bf26adb30e, type: 3}
   returnParentCanvas: {fileID: 684454320}
   revealRadius: 300
@@ -50094,8 +50908,8 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 0
       value: 0
-      inSlope: 2
-      outSlope: 2
+      inSlope: 0
+      outSlope: 0
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
@@ -50615,6 +51429,38 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::X.PanelActivator
   panelToOpen: {fileID: 1750990979}
   disableSwayOnOpen: 0
+  targetCamera: {fileID: 9793145}
+  enableZoomEffect: 1
+  lensZoomAmount: -0.25
+  zoomDuration: 0.25
+  zoomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  useBlackFade: 1
+  fadeInDuration: 0.15
+  blackStayDuration: 0.05
+  fadeOutDuration: 0.15
   returnPrefab: {fileID: 2583643597927217743, guid: de4e1e28e1737154f9a6c6bf26adb30e, type: 3}
   returnParentCanvas: {fileID: 684454320}
   revealRadius: 300
@@ -50626,8 +51472,8 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 0
       value: 0
-      inSlope: 2
-      outSlope: 2
+      inSlope: 0
+      outSlope: 0
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
@@ -52139,6 +52985,38 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::X.PanelActivator
   panelToOpen: {fileID: 1758262833}
   disableSwayOnOpen: 0
+  targetCamera: {fileID: 9793145}
+  enableZoomEffect: 1
+  lensZoomAmount: -0.25
+  zoomDuration: 0.25
+  zoomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  useBlackFade: 1
+  fadeInDuration: 0.15
+  blackStayDuration: 0.05
+  fadeOutDuration: 0.15
   returnPrefab: {fileID: 2583643597927217743, guid: de4e1e28e1737154f9a6c6bf26adb30e, type: 3}
   returnParentCanvas: {fileID: 684454320}
   revealRadius: 300
@@ -52150,8 +53028,8 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 0
       value: 0
-      inSlope: 2
-      outSlope: 2
+      inSlope: 0
+      outSlope: 0
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
@@ -52802,6 +53680,7 @@ MonoBehaviour:
   displayDuration: 2.5
   useFixedPosition: 1
   targetPosition: {x: 0, y: -350}
+  triggerOnClick: 1
   triggerOnEnable: 0
 --- !u!95 &1910790535
 Animator:
@@ -55852,6 +56731,7 @@ MonoBehaviour:
   displayDuration: 5
   useFixedPosition: 1
   targetPosition: {x: -300, y: -200}
+  triggerOnClick: 1
   triggerOnEnable: 0
 --- !u!114 &2019056470
 MonoBehaviour:
@@ -56672,6 +57552,38 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::X.PanelActivator
   panelToOpen: {fileID: 748493419}
   disableSwayOnOpen: 0
+  targetCamera: {fileID: 9793145}
+  enableZoomEffect: 1
+  lensZoomAmount: -0.25
+  zoomDuration: 0.25
+  zoomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  useBlackFade: 1
+  fadeInDuration: 0.15
+  blackStayDuration: 0.05
+  fadeOutDuration: 0.15
   returnPrefab: {fileID: 2583643597927217743, guid: de4e1e28e1737154f9a6c6bf26adb30e, type: 3}
   returnParentCanvas: {fileID: 684454320}
   revealRadius: 300
@@ -56683,8 +57595,8 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 0
       value: 0
-      inSlope: 2
-      outSlope: 2
+      inSlope: 0
+      outSlope: 0
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
@@ -57208,6 +58120,7 @@ MonoBehaviour:
   displayDuration: 4
   useFixedPosition: 1
   targetPosition: {x: 0, y: -300}
+  triggerOnClick: 1
   triggerOnEnable: 1
 --- !u!1 &2063471574
 GameObject:
@@ -58290,6 +59203,7 @@ MonoBehaviour:
   displayDuration: 2.5
   useFixedPosition: 1
   targetPosition: {x: 0, y: -350}
+  triggerOnClick: 1
   triggerOnEnable: 0
 --- !u!1 &2096976338
 GameObject:
@@ -58446,6 +59360,38 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::X.PanelActivator
   panelToOpen: {fileID: 550184311}
   disableSwayOnOpen: 1
+  targetCamera: {fileID: 9793145}
+  enableZoomEffect: 1
+  lensZoomAmount: -0.25
+  zoomDuration: 0.25
+  zoomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  useBlackFade: 1
+  fadeInDuration: 0.15
+  blackStayDuration: 0.05
+  fadeOutDuration: 0.15
   returnPrefab: {fileID: 2583643597927217743, guid: de4e1e28e1737154f9a6c6bf26adb30e, type: 3}
   returnParentCanvas: {fileID: 684454320}
   revealRadius: 300
@@ -58457,8 +59403,8 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 0
       value: 0
-      inSlope: 2
-      outSlope: 2
+      inSlope: 0
+      outSlope: 0
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
@@ -58612,13 +59558,16 @@ MonoBehaviour:
   pickupItems:
   - itemID: 13
     amount: 1
-  requireHeldItem: 0
-  requiredHeldItemId: 0
-  consumeHeldItemOnPickup: 0
   onPickedUp:
     m_PersistentCalls:
       m_Calls: []
   suppressDialogueOnPickup: 0
+  playPickupAnimation: 1
+  moveOffset: {x: 0, y: 60}
+  moveDuration: 0.25
+  fadeDelay: 0.25
+  fadeDuration: 0.25
+  targetAlpha: 0
 --- !u!114 &2103259384
 MonoBehaviour:
   m_ObjectHideFlags: 0
