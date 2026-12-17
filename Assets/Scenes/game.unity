@@ -4914,7 +4914,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 0c7f85cc38648e3429145116410f47af, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.1
+  m_Volume: 0.12
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -7166,7 +7166,7 @@ MonoBehaviour:
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
   m_DynamicPixelsPerUnit: 1
-  m_PresetInfoIsWorld: 1
+  m_PresetInfoIsWorld: 0
 --- !u!223 &267807588
 Canvas:
   m_ObjectHideFlags: 0
@@ -21749,7 +21749,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &817332568
 RectTransform:
   m_ObjectHideFlags: 0
@@ -21817,7 +21817,7 @@ MonoBehaviour:
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
   m_DynamicPixelsPerUnit: 1
-  m_PresetInfoIsWorld: 1
+  m_PresetInfoIsWorld: 0
 --- !u!223 &817332571
 Canvas:
   m_ObjectHideFlags: 0
@@ -28728,7 +28728,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3ab0498f53cda8841b25636fec705a8b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::X.UIDialogueTrigger
-  content: "\u571F\u58E4\u4E7E\u88C2\u4E86\uFF0C\u597D\u50CF\u53EF\u4EE5\u7A2E\u4EC0\u9EBC\u6771\u897F\u9032\u53BB"
+  content: "\u571F\u58E4\u4E7E\u88C2\u4E86\uFF0C\u4E2D\u9593\u6709\u500B\u660E\u986F\u7684\u51F9\u69FD"
   displayDuration: 3
   useFixedPosition: 1
   targetPosition: {x: 0, y: 0}
@@ -30611,7 +30611,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: f1c811ff1fd927a49b6eda5fc9da63c4, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.08
+  m_Volume: 0.12
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -35980,7 +35980,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1341989302
 RectTransform:
   m_ObjectHideFlags: 0
@@ -36045,7 +36045,7 @@ MonoBehaviour:
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
   m_DynamicPixelsPerUnit: 1
-  m_PresetInfoIsWorld: 0
+  m_PresetInfoIsWorld: 1
 --- !u!223 &1341989305
 Canvas:
   m_ObjectHideFlags: 0
@@ -56429,7 +56429,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2002995710
 RectTransform:
   m_ObjectHideFlags: 0
@@ -56492,7 +56492,7 @@ MonoBehaviour:
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
   m_DynamicPixelsPerUnit: 1
-  m_PresetInfoIsWorld: 1
+  m_PresetInfoIsWorld: 0
 --- !u!223 &2002995713
 Canvas:
   m_ObjectHideFlags: 0
