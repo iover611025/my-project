@@ -21749,7 +21749,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &817332568
 RectTransform:
   m_ObjectHideFlags: 0
@@ -21817,7 +21817,7 @@ MonoBehaviour:
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
   m_DynamicPixelsPerUnit: 1
-  m_PresetInfoIsWorld: 0
+  m_PresetInfoIsWorld: 1
 --- !u!223 &817332571
 Canvas:
   m_ObjectHideFlags: 0
@@ -46606,6 +46606,7 @@ GameObject:
   - component: {fileID: 1661127123}
   - component: {fileID: 1661127125}
   - component: {fileID: 1661127124}
+  - component: {fileID: 1661127126}
   m_Layer: 5
   m_Name: "\u62FE\u53D6\u788E\u7247"
   m_TagString: Untagged
@@ -46815,6 +46816,20 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1661127126
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1661127118}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3312d7739989d2b4e91e6319e9a96d76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RectMask2D
+  m_Padding: {x: 0, y: 0, z: 0, w: 0}
+  m_Softness: {x: 0, y: 0}
 --- !u!1 &1666800415
 GameObject:
   m_ObjectHideFlags: 0
@@ -48778,6 +48793,7 @@ GameObject:
   - component: {fileID: 1713034630}
   - component: {fileID: 1713034635}
   - component: {fileID: 1713034634}
+  - component: {fileID: 1713034636}
   m_Layer: 5
   m_Name: "\u62FE\u53D6\u93DF\u5B50_\u9EDE\u64CA\u5340\u57DF"
   m_TagString: Untagged
@@ -48987,6 +49003,19 @@ MonoBehaviour:
   - {x: 0.5, y: -0.5, z: 0}
   - {x: 0.5, y: 0.5, z: 0}
   - {x: -0.5, y: 0.5, z: 0}
+--- !u!114 &1713034636
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1713034628}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31a19414c41e5ae4aae2af33fee712f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Mask
+  m_ShowMaskGraphic: 1
 --- !u!1 &1716687375
 GameObject:
   m_ObjectHideFlags: 0
