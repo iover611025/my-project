@@ -30832,7 +30832,7 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   suppressDialogueOnPickup: 0
-  playPickupAnimation: 1
+  playPickupAnimation: 0
   moveOffset: {x: 0, y: 60}
   moveDuration: 0.25
   fadeDelay: 0.25
@@ -37180,7 +37180,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   suppressDialogueOnPickup: 0
-  playPickupAnimation: 1
+  playPickupAnimation: 0
   moveOffset: {x: 0, y: 60}
   moveDuration: 0.25
   fadeDelay: 0.25
@@ -55009,7 +55009,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1784728969}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3a62177fa7da5524088df32c32449400, type: 3}
   m_Name: 
@@ -55042,18 +55042,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 1784728969}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 1562183094}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
@@ -55066,9 +55054,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 2103991502}
         m_TargetAssemblyTypeName: BreathingCanvasGroup, Assembly-CSharp
-        m_MethodName: Play
+        m_MethodName: Restart
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -55089,6 +55077,18 @@ MonoBehaviour:
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 1784728969}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &1784728972
 MonoBehaviour:
@@ -65020,7 +65020,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   suppressDialogueOnPickup: 0
-  playPickupAnimation: 1
+  playPickupAnimation: 0
   moveOffset: {x: 0, y: 60}
   moveDuration: 0.25
   fadeDelay: 0.25
