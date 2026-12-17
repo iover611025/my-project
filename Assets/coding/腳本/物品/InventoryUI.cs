@@ -125,7 +125,23 @@ namespace X
             return withKey.OrderBy(x => x.a).ThenBy(x => x.b).Select(x => x.slot).ToList();
         }
 
+        public bool IsExpanded => _isExpanded;
+
         public void ToggleExpand() { if (!_isAnimating) StartCoroutine(AnimateExpand(!_isExpanded)); }
+
+        public void Expand()
+        {
+            if (!_isExpanded && !_isAnimating)
+                StartCoroutine(AnimateExpand(true));
+        }
+
+        public void Collapse()
+        {
+            if (_isExpanded && !_isAnimating)
+                StartCoroutine(AnimateExpand(false));
+        }
+
+        public void CollapseIfExpanded() => Collapse();
 
         private IEnumerator AnimateExpand(bool expand)
         {

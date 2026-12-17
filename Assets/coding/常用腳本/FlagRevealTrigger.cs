@@ -9,7 +9,8 @@ namespace X
     /// <summary>
     /// 掛在「燈泡」（觸發器）上。
     /// 點擊燈泡後，會尋找場景中所有 FlagMarker 物件，
-    /// 並讓有旗幟的物件顯示白框；再次點擊則隱藏所有白框。
+    /// 並開啟帶有 FlagMarker 的物件；再次點擊則關閉這些物件。
+    /// 開啟期間會鎖定玩家互動（UIPanelManager.IsBlockingInput），僅保留此觸發器可點擊。
     ///
     /// 使用方式：
     ///   1. 將此腳本掛在燈泡物件上（需有 Image 元件）。
@@ -35,17 +36,30 @@ namespace X
         [Tooltip("當更換大場景或小場景（房間）時，自動關閉顯示模式。")]
         [SerializeField] private bool autoCloseOnSceneChange = true;
 
-        [Tooltip("當點擊其他物件時，自動關閉顯示模式。")]
+        [Tooltip("當點擊其他區域時，自動關閉顯示模式。")]
         [SerializeField] private bool autoCloseOnObjectClick = true;
 
         [Header("圖示同步（選填）")]
         [Tooltip("搭配使用的 ImageToggleOnClick；留空時會自動抓取同物件上的元件。")]
         [SerializeField] private ImageToggleOnClick imageToggle;
 
+        [Header("物品欄連動（選填）")]
+        [Tooltip("開啟 Reveal 時若物品欄處於展開狀態則自動收合；留空時會自動搜尋場景中的 InventoryUI。")]
+        [SerializeField] private InventoryUI inventoryUI;
+
         public enum TriggerMode { Toggle, RevealOnly, HideOnly }
 
         private bool _isRevealed;
+        private bool _isBlockingInput;
+        private bool _didSetBlockingInput;
         private bool _isHandlingPointerClick;
+        private GameObject _raycastBlocker;
+        private Canvas _triggerCanvas;
+        private bool _addedTriggerCanvas;
+        private bool _addedTriggerRaycaster;
+        private bool _prevOverrideSorting;
+        private int _prevSortingOrder;
+        private string _prevSortingLayerName;
         private bool _hasRecordedRoomUI;
         private int _lastBigSceneIndex;
         private int _lastRoomIndex;
@@ -72,14 +86,19 @@ namespace X
         private void OnDisable()
         {
             SceneManager.activeSceneChanged -= OnActiveSceneChanged;
+            SetInputBlocked(false);
         }
 
         private void Start()
         {
             _isRevealed = startRevealed;
             if (_isRevealed)
+            {
                 RecordCurrentSceneState();
+                CollapseInventoryIfExpanded();
+            }
             BroadcastReveal(_isRevealed);
+            SetInputBlocked(_isRevealed);
             SyncImageToggle(_isRevealed);
         }
 
@@ -125,21 +144,24 @@ namespace X
         // 公開方法：供 OnClick() / UnityEvent 呼叫
         // ────────────────────────────────────────────────────────────
 
-        /// <summary>開啟顯示模式：所有有旗幟的物件顯示白框。</summary>
+        /// <summary>開啟顯示模式：開啟所有帶有 FlagMarker 的物件並鎖定玩家互動。</summary>
         public void Reveal()
         {
             _isRevealed = true;
             RecordCurrentSceneState();
+            CollapseInventoryIfExpanded();
             BroadcastReveal(true);
+            SetInputBlocked(true);
             if (!_isHandlingPointerClick)
                 SyncImageToggle(true);
         }
 
-        /// <summary>關閉顯示模式：隱藏所有白框。</summary>
+        /// <summary>關閉顯示模式：關閉所有帶有 FlagMarker 的物件並解除玩家互動鎖定。</summary>
         public void Hide()
         {
             _isRevealed = false;
             BroadcastReveal(false);
+            SetInputBlocked(false);
             if (!_isHandlingPointerClick)
                 SyncImageToggle(false);
         }
@@ -149,8 +171,12 @@ namespace X
         {
             _isRevealed = !_isRevealed;
             if (_isRevealed)
+            {
                 RecordCurrentSceneState();
+                CollapseInventoryIfExpanded();
+            }
             BroadcastReveal(_isRevealed);
+            SetInputBlocked(_isRevealed);
             if (!_isHandlingPointerClick)
                 SyncImageToggle(_isRevealed);
         }
@@ -162,7 +188,7 @@ namespace X
         // 內部方法
         // ────────────────────────────────────────────────────────────
 
-        /// <summary>將顯示狀態廣播給所有 FlagMarker。</summary>
+        /// <summary>將顯示狀態套用至所有帶有 FlagMarker 的物件。</summary>
         private void BroadcastReveal(bool active)
         {
             FlagMarker[] markers = searchRoot != null
@@ -171,6 +197,144 @@ namespace X
 
             foreach (FlagMarker marker in markers)
                 marker.SetRevealActive(active);
+        }
+
+        private void CollapseInventoryIfExpanded()
+        {
+            if (inventoryUI == null)
+                inventoryUI = FindFirstObjectByType<InventoryUI>();
+
+            if (inventoryUI != null)
+                inventoryUI.CollapseIfExpanded();
+        }
+
+        private void SetInputBlocked(bool blocked)
+        {
+            if (_isBlockingInput == blocked) return;
+
+            _isBlockingInput = blocked;
+            if (UIPanelManager.Instance != null)
+            {
+                if (blocked)
+                {
+                    if (!UIPanelManager.Instance.IsBlockingInput)
+                    {
+                        UIPanelManager.Instance.IsBlockingInput = true;
+                        _didSetBlockingInput = true;
+                    }
+                    else
+                    {
+                        _didSetBlockingInput = false;
+                    }
+                }
+                else if (_didSetBlockingInput)
+                {
+                    UIPanelManager.Instance.IsBlockingInput = false;
+                    _didSetBlockingInput = false;
+                }
+            }
+
+            SetRaycastBlockerActive(blocked);
+        }
+
+        private void SetRaycastBlockerActive(bool active)
+        {
+            if (active)
+            {
+                EnsureRaycastBlocker();
+                ElevateTriggerAboveBlocker(true);
+                if (_raycastBlocker != null)
+                    _raycastBlocker.SetActive(true);
+            }
+            else
+            {
+                if (_raycastBlocker != null)
+                    _raycastBlocker.SetActive(false);
+                ElevateTriggerAboveBlocker(false);
+            }
+        }
+
+        private void EnsureRaycastBlocker()
+        {
+            if (_raycastBlocker != null) return;
+
+            Canvas rootCanvas = GetComponentInParent<Canvas>();
+            Transform parent = rootCanvas != null ? rootCanvas.rootCanvas.transform : transform.parent;
+
+            _raycastBlocker = new GameObject("FlagRevealRaycastBlocker", typeof(RectTransform), typeof(Canvas), typeof(GraphicRaycaster), typeof(Image));
+            _raycastBlocker.transform.SetParent(parent, false);
+
+            RectTransform rect = _raycastBlocker.GetComponent<RectTransform>();
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = Vector2.zero;
+            rect.offsetMax = Vector2.zero;
+
+            Canvas blockerCanvas = _raycastBlocker.GetComponent<Canvas>();
+            blockerCanvas.overrideSorting = true;
+            blockerCanvas.sortingLayerName = "UI";
+            blockerCanvas.sortingOrder = 32766;
+
+            Image img = _raycastBlocker.GetComponent<Image>();
+            img.color = Color.clear;
+            img.raycastTarget = true;
+
+            _raycastBlocker.SetActive(false);
+        }
+
+        private void ElevateTriggerAboveBlocker(bool elevate)
+        {
+            if (elevate)
+            {
+                if (_triggerCanvas == null)
+                {
+                    _triggerCanvas = GetComponent<Canvas>();
+                    if (_triggerCanvas == null)
+                    {
+                        _triggerCanvas = gameObject.AddComponent<Canvas>();
+                        _addedTriggerCanvas = true;
+                    }
+                    else
+                    {
+                        _prevOverrideSorting = _triggerCanvas.overrideSorting;
+                        _prevSortingOrder = _triggerCanvas.sortingOrder;
+                        _prevSortingLayerName = _triggerCanvas.sortingLayerName;
+                    }
+
+                    if (GetComponent<GraphicRaycaster>() == null)
+                    {
+                        gameObject.AddComponent<GraphicRaycaster>();
+                        _addedTriggerRaycaster = true;
+                    }
+                }
+
+                _triggerCanvas.overrideSorting = true;
+                _triggerCanvas.sortingLayerName = "UI";
+                _triggerCanvas.sortingOrder = 32767;
+            }
+            else if (_triggerCanvas != null)
+            {
+                if (_addedTriggerRaycaster)
+                {
+                    GraphicRaycaster raycaster = GetComponent<GraphicRaycaster>();
+                    if (raycaster != null) Destroy(raycaster);
+                    _addedTriggerRaycaster = false;
+                }
+
+                if (_addedTriggerCanvas)
+                {
+                    Destroy(_triggerCanvas);
+                    _triggerCanvas = null;
+                    _addedTriggerCanvas = false;
+                }
+                else
+                {
+                    _triggerCanvas.overrideSorting = _prevOverrideSorting;
+                    _triggerCanvas.sortingLayerName = _prevSortingLayerName;
+                    _triggerCanvas.sortingOrder = _prevSortingOrder;
+                    _triggerCanvas = null;
+                }
+            }
         }
 
         private void SyncImageToggle(bool active)

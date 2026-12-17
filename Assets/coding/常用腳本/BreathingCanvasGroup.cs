@@ -31,6 +31,13 @@ public class BreathingCanvasGroup : MonoBehaviour
     [Tooltip("達到指定週期次數後呼叫的外部事件")]
     public UnityEvent onCycleTargetReached;
 
+    [Header("點擊跳過")]
+    [Tooltip("是否允許點擊滑鼠左鍵提早結束並觸發事件")]
+    public bool allowClickToSkip = true;
+
+    [Tooltip("開始播放後的點擊阻擋秒數（防止誤觸）")]
+    [Min(0f)] public float clickBlockDuration = 0.5f;
+
     [Header("其他")]
     [Tooltip("啟動時立即開始")]
     public bool playOnAwake = true;
@@ -42,6 +49,7 @@ public class BreathingCanvasGroup : MonoBehaviour
     private bool _isPlaying;
     private bool _fadingOut = false; // 目前漸變方向（false = 淡入, true = 淡出）
     private int _completedCycles;    // 已完成的完整週期數
+    private float _playElapsed;      // 開始播放後的累計秒數
 
     // ── Unity 生命週期 ────────────────────────────────────────
     private void Awake()
@@ -57,6 +65,15 @@ public class BreathingCanvasGroup : MonoBehaviour
     private void Update()
     {
         if (!_isPlaying) return;
+
+        _playElapsed += Time.deltaTime;
+
+        if (allowClickToSkip && _playElapsed >= clickBlockDuration && Input.GetMouseButtonDown(0))
+        {
+            onCycleTargetReached?.Invoke();
+            Stop();
+            return;
+        }
 
         _stateElapsed += Time.deltaTime;
 
@@ -120,6 +137,7 @@ public class BreathingCanvasGroup : MonoBehaviour
     {
         _fadingOut = false;
         _completedCycles = 0;
+        _playElapsed = 0f;
         _canvasGroup.alpha = minAlpha;
         EnterState(State.Fade);
         _isPlaying = true;
