@@ -16,10 +16,15 @@ namespace X
         [Tooltip("點擊後要套用的第二張圖（拖入）")]
         public Sprite sprite2;
 
+        [Tooltip("顯示第二張圖時的透明度（0 = 全透明，1 = 不透明）")]
+        [Range(0f, 1f)]
+        public float sprite2Alpha = 1f;
+
         [Tooltip("是否允許再次點擊切回原始圖（toggle 行為）。若 false，點擊後僅替換一次。")]
         public bool toggleBack = false;
 
         private Sprite _originalSprite;
+        private float _originalAlpha = 1f;
         private bool _isUsingSecond = false;
 
         void Awake()
@@ -28,7 +33,10 @@ namespace X
                 targetImage = GetComponent<Image>();
 
             if (targetImage != null)
+            {
                 _originalSprite = targetImage.sprite;
+                _originalAlpha = targetImage.color.a;
+            }
         }
 
         /// <summary>目前是否正在顯示第二張圖。</summary>
@@ -41,6 +49,10 @@ namespace X
 
             _isUsingSecond = useSecond;
             targetImage.sprite = useSecond ? sprite2 : _originalSprite;
+
+            Color color = targetImage.color;
+            color.a = useSecond ? sprite2Alpha : _originalAlpha;
+            targetImage.color = color;
         }
 
         public void OnPointerClick(PointerEventData eventData)
@@ -50,24 +62,14 @@ namespace X
             if (toggleBack)
             {
                 // 切換回/去第二張圖
-                if (_isUsingSecond)
-                {
-                    targetImage.sprite = _originalSprite;
-                    _isUsingSecond = false;
-                }
-                else
-                {
-                    targetImage.sprite = sprite2;
-                    _isUsingSecond = true;
-                }
+                SetUsingSecond(!_isUsingSecond);
             }
             else
             {
                 // 單向替換：若已是第二張則不做事
                 if (!_isUsingSecond)
                 {
-                    targetImage.sprite = sprite2;
-                    _isUsingSecond = true;
+                    SetUsingSecond(true);
                 }
             }
         }

@@ -76,25 +76,20 @@ namespace X
                 var trigger = GetComponent<UIDialogueTrigger>();
                 if (trigger != null) trigger.SuppressNextClick();
             }
-            if (itemDatabase == null)
+            bool hasConfiguredItems = pickupItems != null && pickupItems.Count > 0;
+            if (hasConfiguredItems && itemDatabase == null)
             {
                 Debug.LogWarning("[Pickup] 請先將 ItemDatabase 拖進 PickupableItem 腳本的 itemDatabase 欄位！");
                 return;
             }
 
-            if (pickupItems == null || pickupItems.Count == 0)
-            {
-                Debug.LogWarning("[Pickup] pickupItems 清單是空的，請至少新增一筆物品。");
-                return;
-            }
-
             var inventoryUI = Object.FindFirstObjectByType<InventoryUI>();
-            if (inventoryUI == null) return;
+            if (hasConfiguredItems && inventoryUI == null) return;
 
-            // --- 檢查「必須空手」的邏輯 ---
+            // --- 檢查「必須空手」的邏輯（即使未設定道具也依舊檢查） ---
             if (pickupRequirement == PickupRequirement.MustBeEmpty)
             {
-                if (!inventoryUI.IsHeldEmpty())
+                if (inventoryUI != null && !inventoryUI.IsHeldEmpty())
                 {
                     Debug.Log($"[Pickup] {gameObject.name} 太重或太特殊，你必須先放下手上的東西才能撿起它。");
                     return;
@@ -103,35 +98,39 @@ namespace X
 
             // --- Default: auto-move item into first empty inventory slot even when holding ---
 
-            ExecutePickup(inventoryUI);
+            ExecutePickup(inventoryUI, hasConfiguredItems);
         }
 
-        private void ExecutePickup(InventoryUI inventoryUI)
+        private void ExecutePickup(InventoryUI inventoryUI, bool hasConfiguredItems)
         {
-            // 1. 收集所有有效的拾取資料
             var validEntries = new List<(ItemData data, int qty)>();
-            foreach (var entry in pickupItems)
+
+            if (hasConfiguredItems)
             {
-                if (entry == null) continue;
-                var data = itemDatabase.items.Find(x => x.id == entry.itemID);
-                if (data == null)
+                // 1. 收集所有有效的拾取資料
+                foreach (var entry in pickupItems)
                 {
-                    Debug.LogWarning($"[Pickup] 找不到 itemID={entry.itemID} 的資料，跳過此筆。");
-                    continue;
+                    if (entry == null) continue;
+                    var data = itemDatabase.items.Find(x => x.id == entry.itemID);
+                    if (data == null)
+                    {
+                        Debug.LogWarning($"[Pickup] 找不到 itemID={entry.itemID} 的資料，跳過此筆。");
+                        continue;
+                    }
+                    validEntries.Add((data, Mathf.Max(1, entry.amount)));
                 }
-                validEntries.Add((data, Mathf.Max(1, entry.amount)));
-            }
 
-            if (validEntries.Count == 0) return;
+                if (validEntries.Count == 0) return;
 
-            // 2. Check space: when holding an item, only slot spaces count (held slot unavailable)
-            bool spaceOk = inventoryUI.IsHeldEmpty()
-                ? inventoryUI.HasEnoughSpace(validEntries.Count)
-                : inventoryUI.HasEnoughSlotSpace(validEntries.Count);
-            if (!spaceOk)
-            {
-                Debug.Log("[Pickup] 物品欄空位不足，無法拾取所有物品。");
-                return;
+                // 2. Check space: when holding an item, only slot spaces count (held slot unavailable)
+                bool spaceOk = inventoryUI.IsHeldEmpty()
+                    ? inventoryUI.HasEnoughSpace(validEntries.Count)
+                    : inventoryUI.HasEnoughSlotSpace(validEntries.Count);
+                if (!spaceOk)
+                {
+                    Debug.Log("[Pickup] 物品欄空位不足，無法拾取所有物品。");
+                    return;
+                }
             }
 
             // 3. 鎖定狀態；依設定決定先播放動畫或直接完成拾取
@@ -208,12 +207,15 @@ namespace X
         private void CompletePickup(InventoryUI inventoryUI, List<(ItemData data, int qty)> validEntries)
         {
             // 逐一放入背包並顯示提示面板
-            foreach (var (data, qty) in validEntries)
+            if (inventoryUI != null && validEntries != null)
             {
-                inventoryUI.AddItemToSlot(data, qty);
+                foreach (var (data, qty) in validEntries)
+                {
+                    inventoryUI.AddItemToSlot(data, qty);
 
-                if (PickupNotificationUI.Instance != null)
-                    PickupNotificationUI.Instance.ShowNotification(data, qty);
+                    if (PickupNotificationUI.Instance != null)
+                        PickupNotificationUI.Instance.ShowNotification(data, qty);
+                }
             }
 
             // 觸發拾取後事件
